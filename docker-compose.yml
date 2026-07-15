@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: boilerplate-api
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      - NODE_ENV=${NODE_ENV:-development}
+      - PORT=${PORT:-3000}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - JWT_SECRET=${JWT_SECRET}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET}
+      - API_KEY=${API_KEY}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - boilerplate-network
+    healthcheck:
+      test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:3000/api/v1/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Redis (preparado para uso futuro)
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: boilerplate-redis
+  #   ports:
+  #     - '6379:6379'
+  #   volumes:
+  #     - redis-data:/data
+  #   networks:
+  #     - boilerplate-network
+
+  # PostgreSQL (preparado para uso futuro)
+  # postgres:
+  #   image: postgres:16-alpine
+  #   container_name: boilerplate-postgres
+  #   environment:
+  #     POSTGRES_DB: boilerplate
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #   ports:
+  #     - '5432:5432'
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - boilerplate-network
+
+networks:
+  boilerplate-network:
+    driver: bridge
+
+# volumes:
+#   redis-data:
+#   postgres-data:

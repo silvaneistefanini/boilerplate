@@ -1,0 +1,76 @@
+{
+    "name": "backend-boilerplate",
+    "version": "1.0.0",
+    "description": "Backend Boilerplate Profissional em Node.js com Arquitetura Hexagonal, Clean Architecture e SOLID",
+    "main": "src/server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node src/server.js",
+        "dev": "node --watch src/server.js",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier . --write",
+        "format:check": "prettier . --check",
+        "prepare": "husky",
+        "docker:up": "docker-compose up -d",
+        "docker:down": "docker-compose down",
+        "docker:build": "docker-compose build",
+        "generate:module": "node scripts/generate-module.js"
+    },
+    "keywords": [
+        "node.js",
+        "express",
+        "clean-architecture",
+        "hexagonal-architecture",
+        "ddd",
+        "solid",
+        "boilerplate"
+    ],
+    "author": "Silvanei Martins",
+    "license": "MIT",
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "dependencies": {
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.5",
+        "express": "^4.19.2",
+        "helmet": "^7.1.0",
+        "pino": "^9.3.2",
+        "pino-pretty": "^11.2.2",
+        "swagger-jsdoc": "^6.2.8",
+        "swagger-ui-express": "^5.0.1",
+        "uuid": "^10.0.0",
+        "zod": "^3.23.8"
+    },
+    "devDependencies": {
+        "@commitlint/cli": "^19.3.0",
+        "@commitlint/config-conventional": "^19.2.2",
+        "@vitest/coverage-v8": "^2.0.4",
+        "@eslint/js": "9.39.5",
+        "eslint": "9.39.5",
+        "eslint-config-prettier": "^9.1.2",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-jsdoc": "^63.0.13",
+        "eslint-plugin-n": "^18.2.2",
+        "eslint-plugin-promise": "^7.3.0",
+        "eslint-plugin-security": "^4.0.1",
+        "eslint-plugin-sonarjs": "^4.2.0",
+        "eslint-plugin-unused-imports": "^4.4.1",
+        "globals": "^15.15.0",
+        "husky": "^9.1.1",
+        "lint-staged": "^15.2.7",
+        "prettier": "^3.9.5",
+        "supertest": "^7.0.0",
+        "vitest": "^2.0.4"
+    },
+    "lint-staged": {
+        "*.js": [
+            "eslint --fix",
+            "prettier --write"
+        ]
+    }
+}
